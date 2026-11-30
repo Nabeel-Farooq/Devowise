@@ -26,7 +26,7 @@ export const HERO = {
     { value: 14, suffix: "+", label: "Products Shipped" },
     { value: 4, pad: true, label: "Projects Ongoing" },
     { value: 4.9, suffix: "/5", decimals: 1, label: "Client Satisfaction" },
-    { value: 100, suffix: "%", label: "Senior Engineers" },
+    { value: 99.8, suffix: "%", decimals: 1, label: "On-Time Delivery" },
   ],
 };
 
@@ -458,7 +458,7 @@ export const BYTECORP_WAVES = {
   sub: "Partnering with visionary founders and product teams worldwide.",
   stats: [
     { value: "14+", label: "Products Shipped", sub: "Production systems delivered on time" },
-    { value: "100%", label: "Senior Engineers", sub: "Direct collaboration with principal builders" },
+    { value: "24/7", label: "Production Monitoring", sub: "Automated evals, alerts, and uptime guardrails" },
     { value: "99.8%", label: "On-Time SLA Delivery", sub: "Zero compromise on quality and commitments" },
     { value: "4.9 / 5", label: "Client Satisfaction", sub: "Across all verified client evaluations" }
   ]
