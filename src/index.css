@@ -2249,7 +2249,7 @@ img { display: block; max-width: 100%; }
 
 /* Team / About Us Studio Styles */
 .studio {
-  padding: 60px 0 100px;
+  padding: calc(var(--nav-h) + 48px) 0 100px;
   background: #000000;
   position: relative;
 }
@@ -3088,39 +3088,93 @@ img { display: block; max-width: 100%; }
 
 .blu-related-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 24px;
   margin-top: 48px;
+  align-items: stretch;
+}
+
+.blu-related-grid > div {
+  display: flex;
 }
 
 .blu-related-card {
+  width: 100%;
+  height: 100%;
   background: #08090a;
-  border: 1px solid var(--border);
+  border: 1px solid var(--border-card);
   border-radius: 20px;
-  padding: 32px 28px;
+  padding: 28px;
   display: flex;
   flex-direction: column;
-  transition: all 0.25s ease;
+  transition: border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
 }
 
 .blu-related-card:hover {
-  border-color: #ffffff;
+  border-color: rgba(193, 155, 255, 0.45);
   transform: translateY(-4px);
   background: #0c0d10;
+  box-shadow: 0 24px 50px -24px rgba(193, 155, 255, 0.3);
 }
 
-.blu-related-card h3 {
+.rel-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.rel-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(193, 155, 255, 0.08);
+  border: 1px solid rgba(193, 155, 255, 0.24);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--brand-accent);
+}
+
+.rel-arr {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px dashed rgba(255, 255, 255, 0.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: #ffffff;
+  transition: all 0.25s ease;
+}
+
+.blu-related-card:hover .rel-arr {
+  border-style: solid;
+  border-color: var(--brand-accent);
+  background: var(--brand-accent);
+  color: #000000;
+  transform: rotate(-45deg);
+}
+
+.blu-related-card h3,
+.blu-related-card h4 {
   font-size: 20px;
   font-weight: 700;
   color: #ffffff;
-  margin: 12px 0 10px;
+  margin: 0 0 10px;
+  line-height: 1.3;
 }
 
 .blu-related-card p {
   font-size: 14.5px;
-  color: var(--muted);
+  color: #a1a1aa;
   line-height: 1.6;
-  margin-bottom: 24px;
+  margin-bottom: 0;
 }
 
 .blu-related-card .arr-link {
@@ -4033,5 +4087,360 @@ img { display: block; max-width: 100%; }
   }
   .contact-form-box {
     padding: 32px 24px;
+  }
+}
+
+
+/* ==========================================================================
+   SHARED SECTION HEAD (SectionHead in ui.jsx)
+   ========================================================================== */
+
+.s-title-row {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  max-width: 780px;
+}
+
+.section-title {
+  font-size: clamp(28px, 3.6vw, 46px);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+  color: #ffffff;
+}
+
+.section-sub {
+  font-size: 16px;
+  line-height: 1.65;
+  color: #a1a1aa;
+  max-width: 640px;
+}
+
+/* ==========================================================================
+   SERVICES SHOWCASE (/services & Capabilities Grid)
+   ========================================================================== */
+
+.services-showcase-section {
+  padding: 100px 0;
+  border-top: 1px solid var(--border);
+  background: #000000;
+}
+
+.blu-tabs-wrap {
+  margin: 40px 0 36px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+
+.blu-tabs-wrap::-webkit-scrollbar {
+  display: none;
+}
+
+.blu-tabs {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px;
+  background: #08090a;
+  border: 1px solid var(--border-card);
+  border-radius: 16px;
+  min-width: max-content;
+}
+
+.blu-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border-radius: 11px;
+  background: transparent;
+  border: 1px solid transparent;
+  color: #a1a1aa;
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: all 0.2s ease;
+}
+
+.blu-tab:hover {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.blu-tab.active {
+  background: #141518;
+  color: #ffffff;
+  border-color: rgba(193, 155, 255, 0.45);
+  box-shadow: 0 0 22px -8px rgba(193, 155, 255, 0.55);
+}
+
+.blu-tab-ico {
+  display: inline-flex;
+  align-items: center;
+  color: var(--brand-accent);
+}
+
+.blu-tab-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 7px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.07);
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #d4d4d8;
+}
+
+.blu-tab.active .blu-tab-count {
+  background: rgba(193, 155, 255, 0.18);
+  color: var(--brand-accent);
+}
+
+.blu-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.blu-card-col {
+  display: flex;
+}
+
+.blu-card {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  background: #08090a;
+  border: 1px solid var(--border-card);
+  border-radius: 20px;
+  padding: 28px;
+  position: relative;
+  overflow: hidden;
+  transition: border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+}
+
+.blu-card:hover,
+.blu-card.hovered {
+  background: #0b0c0f;
+  border-color: rgba(193, 155, 255, 0.45);
+  transform: translateY(-4px);
+  box-shadow: 0 24px 50px -24px rgba(193, 155, 255, 0.35);
+}
+
+.blu-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.blu-card-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(193, 155, 255, 0.08);
+  border: 1px solid rgba(193, 155, 255, 0.24);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--brand-accent);
+}
+
+.blu-card-idx {
+  font-family: monospace;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #71717a;
+  letter-spacing: 0.08em;
+}
+
+.blu-card-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 12px;
+}
+
+.blu-card-title {
+  font-size: clamp(20px, 2vw, 24px);
+  font-weight: 700;
+  line-height: 1.25;
+  color: #ffffff;
+  margin: 0;
+}
+
+.blu-card-arrow {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px dashed rgba(255, 255, 255, 0.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: #ffffff;
+  transition: all 0.25s ease;
+}
+
+.blu-card:hover .blu-card-arrow,
+.blu-card.hovered .blu-card-arrow {
+  border-style: solid;
+  border-color: var(--brand-accent);
+  background: var(--brand-accent);
+  color: #000000;
+  transform: rotate(-45deg);
+}
+
+.blu-card-desc {
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: #a1a1aa;
+  margin-bottom: 22px;
+}
+
+.blu-card-visual {
+  background: #040405;
+  border: 1px solid #1b1c20;
+  border-radius: 14px;
+  padding: 12px;
+  margin-bottom: 22px;
+  min-height: 220px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.blu-card-visual .diag-container {
+  min-height: 200px;
+}
+
+.blu-card-footer {
+  margin-top: auto;
+  padding-top: 18px;
+  border-top: 1px solid #18191d;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.blu-card-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.blu-tool-chip {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #111215;
+  border: 1px solid #222328;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #d4d4d8;
+}
+
+.blu-card-explore {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #ffffff;
+  white-space: nowrap;
+  transition: color 0.2s ease;
+}
+
+.blu-card-explore span {
+  transition: transform 0.2s ease;
+}
+
+.blu-card:hover .blu-card-explore,
+.blu-card.hovered .blu-card-explore {
+  color: var(--brand-accent);
+}
+
+.blu-card:hover .blu-card-explore span,
+.blu-card.hovered .blu-card-explore span {
+  transform: translateX(3px);
+}
+
+.blu-showcase-cta {
+  margin-top: 40px;
+  padding: 34px 36px;
+  border-radius: 20px;
+  background: linear-gradient(135deg, rgba(193, 155, 255, 0.08) 0%, rgba(12, 13, 16, 0.96) 60%);
+  border: 1px solid rgba(193, 155, 255, 0.25);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+  flex-wrap: wrap;
+}
+
+.blu-showcase-text h4 {
+  font-size: 20px;
+  font-weight: 700;
+  color: #ffffff;
+  margin-bottom: 6px;
+}
+
+.blu-showcase-text p {
+  font-size: 14.5px;
+  color: #a1a1aa;
+  max-width: 620px;
+  line-height: 1.6;
+}
+
+.blu-showcase-actions {
+  flex-shrink: 0;
+}
+
+/* Certifications & Directory Section Spacing */
+#certifications,
+.byte-directory-section {
+  padding: 100px 0;
+  border-top: 1px solid var(--border);
+  background: #000000;
+}
+
+@media (max-width: 1180px) {
+  .cert-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 940px) {
+  .blu-cards-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .services-showcase-section,
+  #certifications,
+  .byte-directory-section {
+    padding: 72px 0;
+  }
+  .blu-card {
+    padding: 22px;
+  }
+  .blu-showcase-cta {
+    padding: 26px 22px;
+  }
+  .cert-grid {
+    grid-template-columns: 1fr;
   }
 }

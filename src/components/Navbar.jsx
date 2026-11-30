@@ -124,7 +124,7 @@ export default function Navbar() {
                     onMouseLeave={handleMouseLeave}
                   >
                     <Link
-                      to="/services/mvp-doctor"
+                      to="/services/autonomous-ai-agents"
                       className="byte-dropdown-item"
                       onClick={() => setOpenDropdown(null)}
                     >
@@ -315,7 +315,7 @@ export default function Navbar() {
                       exit={{ height: 0, opacity: 0 }}
                       transition={{ duration: 0.25 }}
                     >
-                      <Link to="/services/mvp-doctor" onClick={() => setMobileOpen(false)}>
+                      <Link to="/services/autonomous-ai-agents" onClick={() => setMobileOpen(false)}>
                         <span className="byte-item-dot dot-ai" /> AI & Data
                       </Link>
                       <Link to="/services/branding-ui-ux-web-development" onClick={() => setMobileOpen(false)}>

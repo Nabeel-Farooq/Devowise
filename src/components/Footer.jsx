@@ -1,41 +1,7 @@
 import { Link } from "react-router-dom";
-import { DIRECTORY, LINKS, GROUP_PATH, slugOf } from "../data/content";
+import { LINKS } from "../data/content";
 import { LOGO_SRC } from "../logoData";
 import logoImg from "../assets/logo.png";
-import { Reveal } from "./ui";
-
-export function Directory({ num = "04" }) {
-  return (
-    <section id="directory" className="byte-directory-section">
-      <div className="container">
-        <div className="byte-section-head">
-          <span className="byte-section-eyebrow">SITE DIRECTORY</span>
-          <h2 className="byte-section-title">{DIRECTORY.title}</h2>
-          <p className="byte-section-sub">{DIRECTORY.sub}</p>
-        </div>
-        <div className="byte-dir-grid">
-          {DIRECTORY.groups.map((g, i) => (
-            <Reveal key={g.name} delay={(i % 3) * 0.07}>
-              <div className="byte-dir-col">
-                <h3>
-                  {g.name}
-                  <Link to={`/${GROUP_PATH[g.name]}`}>All →</Link>
-                </h3>
-                <ul>
-                  {g.items.map(([label, url]) => (
-                    <li key={label}>
-                      <Link to={`/${GROUP_PATH[g.name]}/${slugOf(url)}`}>{label}</Link>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </Reveal>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
 
 export function Cta() {
   return (
@@ -112,7 +78,7 @@ export function Footer() {
           <div className="byte-foot-col">
             <h4>Services</h4>
             <ul>
-              <li><Link to="/services/mvp-doctor">Applied Machine Learning</Link></li>
+              <li><Link to="/services/autonomous-ai-agents">Applied Machine Learning</Link></li>
               <li><Link to="/services/ai-prototype-hardening">Data Engineering & Analytics</Link></li>
               <li><Link to="/services/forward-deployed-ai-engineer">AI Consultancy & Agents</Link></li>
               <li><Link to="/services/saas-development">SaaS & Full-Stack Engineering</Link></li>
@@ -136,7 +102,7 @@ export function Footer() {
 
           {/* Directory & Resources Column */}
           <div className="byte-foot-col">
-            <h4>Directory</h4>
+            <h4>Explore</h4>
             <ul>
               <li><Link to="/platforms">Platforms & Stacks</Link></li>
               <li><Link to="/industries">Industries Served</Link></li>

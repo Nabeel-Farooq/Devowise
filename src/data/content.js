@@ -328,7 +328,7 @@ export const BYTECORP_PILLARS = [
       { num: "02", title: "Data Engineering & Analytics", desc: "Real-time streaming pipelines, vector indexing, and scalable lakehouse architectures that never break." },
       { num: "03", title: "AI Consultancy & Strategy", desc: "Technical discovery, AI readiness audits, and proof-of-value scoping before spending months on engineering." }
     ],
-    slug: "/services/mvp-doctor"
+    slug: "/services/autonomous-ai-agents"
   },
   {
     id: "design",
@@ -487,36 +487,36 @@ export const SERVICE_DOMAINS = [
 
 export const SERVICES = [
   {
-    icon: "pulse",
-    slug: "mvp-doctor",
-    title: "MVP Technical Audit & Diagnostic",
+    icon: "ai",
+    slug: "autonomous-ai-agents",
+    title: "Autonomous AI Agents & RAG Systems",
     domain: "data-ai",
     domainLabel: "Data & AI",
-    desc: "Comprehensive AI & architecture readiness assessment for your product.",
-    tagline: "Audit performance, prompt stability, and architectural vulnerabilities before real users or investors find the gaps.",
+    desc: "Production multi-agent workflows, enterprise RAG pipelines, and voice/chat automation built for reliability.",
+    tagline: "Design and deploy deterministic AI agents, retrieval pipelines, and tool-calling workflows that execute real business operations.",
     diagramType: "pipeline",
-    tools: ["OpenAI", "Python", "LangChain", "Sentry", "PostgreSQL"],
-    deliverables: ["Architecture Audit Report", "Prompt Benchmark Score", "Security & Guardrails Map", "Remediation Checklist"],
+    tools: ["OpenAI", "Anthropic", "Python", "LangChain", "Pinecone", "PostgreSQL"],
+    deliverables: ["Multi-Agent Orchestrator", "Hybrid RAG Pipeline", "Guardrails & Eval Suite", "Observability Dashboard"],
     capabilities: [
       {
         index: "01",
-        title: "Architecture & Data Flow Audit",
-        desc: "Comprehensive inspection of ingestion pipelines, rate limits, schema boundaries, and backend bottle-necks across your entire stack.",
+        title: "Multi-Agent Workflow Orchestration",
+        desc: "Stateful agent loops, tool-calling routers, and human-in-the-loop escalation paths engineered for predictable execution.",
       },
       {
         index: "02",
-        title: "Prompt & LLM Reliability Scoring",
-        desc: "Automated regression testing against hallucination benchmarks, token cost analysis, and timeout stress tests under burst traffic.",
+        title: "Hybrid RAG & Vector Retrieval",
+        desc: "Semantic + keyword indexing, dynamic reranking, and low-latency knowledge retrieval across Pinecone and pgvector.",
       },
       {
         index: "03",
-        title: "Security & Guardrails Review",
-        desc: "Penetration tests for prompt injection, sensitive data leakage, and insecure tool execution before opening up to public users.",
+        title: "Deterministic Guardrails & Tool Safety",
+        desc: "Strict schema validation, permission-scoped API execution, and fallback routing that prevent silent failures.",
       },
       {
         index: "04",
-        title: "Executive Prioritization Roadmap",
-        desc: "A prioritized action plan outlining the highest-leverage fixes to turn an experimental build into dependable, institutional software.",
+        title: "Real-Time Evals & Cost Telemetry",
+        desc: "Continuous accuracy benchmarks, latency tracing, and per-tenant token cost observability in production.",
       },
     ],
   },
@@ -864,7 +864,7 @@ export const SERVICES = [
 
 
 export const SITUATIONS = [
-  { route: "Fix it", num: "01", quote: "“The MVP works, but I do not trust it.”", desc: "Get an AI-powered architecture readiness report before real users, scale, or diligence finds the gap.", start: "MVP Technical Audit", to: "/services/mvp-doctor", timing: "Start now" },
+  { route: "Fix it", num: "01", quote: "“The MVP works, but I do not trust it.”", desc: "Get an AI-powered architecture readiness report before real users, scale, or diligence finds the gap.", start: "Autonomous AI Agents & RAG", to: "/services/autonomous-ai-agents", timing: "Start now" },
   { route: "Fix it", num: "02", quote: "“We built it with AI tools — now it needs to be production-grade.”", desc: "Scope and timeline are confirmed after a technical review, then we harden it for real traffic.", start: "AI Prototype Hardening", to: "/services/ai-prototype-hardening", timing: "Review first" },
   { route: "Build it right", num: "03", quote: "“We are starting a new product.”", desc: "Scoping, architecture and design decisions made while they are still inexpensive to change.", start: "SaaS Development", to: "/services/saas-development", timing: "Before implementation" },
   { route: "Build it right", num: "04", quote: "“Traffic is growing and the platform is creaking.”", desc: "High-concurrency web platforms and robust API orchestration that hold up past the demo.", start: "Next.js Platform Engineering", to: "/services/next-js-platform-engineering", timing: "Before scale" },
@@ -886,12 +886,14 @@ export const DIRECTORY = {
     {
       name: "Platforms", all: d("platforms"),
       items: [
-        ["Framer Agency", d("platforms/framer-agency")],
-        ["Webflow Agency", d("platforms/webflow-agency")],
-        ["Shopify Agency", d("platforms/shopify-agency")],
-        ["Kajabi Experts", d("platforms/kajabi-experts")],
-        ["WordPress Development", d("platforms/wordpress-development")],
-        ["Figma Design", d("platforms/figma-design")],
+        ["Real Estate KPI & Bonus Engine", d("platforms/real-estate-kpi-bonus-engine")],
+        ["HVAC Voice AI & Lead Engine", d("platforms/hvac-voice-ai-lead-engine")],
+        ["Healthcare WhatsApp Patient Agent", d("platforms/healthcare-whatsapp-patient-agent")],
+        ["AI Receptionist for Home Trades", d("platforms/ai-receptionist-home-trades")],
+        ["Service Pipeline & Quote CRM", d("platforms/service-pipeline-quote-crm")],
+        ["Real Estate AI Lead Qualification & No-Show Recovery", d("platforms/real-estate-ai-lead-qualification")],
+        ["AI Clinic Voice Intake & Vapi Call Engine", d("platforms/ai-clinic-voice-intake-vapi")],
+        ["Carpet Cleaning CRM Snapshot", d("platforms/carpet-cleaning-crm-snapshot")],
       ],
     },
     {
@@ -1036,3 +1038,55 @@ export const FOOTER_LINKS = [
   ["All Solutions", d("solutions")],
   ["All Resources", d("resources")],
 ];
+
+export const PRODUCT_DETAILS = {
+
+  "real-estate-ai-lead-qualification": {
+    summary: "Devowise n8n + OpenAI real estate funnel that scores leads (Hot/Warm/Nurture), triggers Gmail/Twilio outreach, and recovers no-shows.",
+    lead: "An end-to-end Real Estate AI Lead Capture, Qualification, and No-Show Recovery product engineered by Devowise on n8n, OpenAI, Gmail, Twilio, and Google Calendar.",
+    overview: "Captures buyer, seller, investor, and brokerage leads via form triggers, normalizes and deduplicates records in Google Sheets, and uses OpenAI to score urgency, budget, timeline, and financing readiness (0–100) into Hot, Warm, or Nurture tiers.",
+    architecture: "Routes Hot leads instantly to Slack, Gmail, and Twilio SMS/WhatsApp, runs timed 2-day and 5-day nurture sequences, verifies Google Calendar bookings, dispatches appointment reminders, and triggers automated no-show recovery plus error logging.",
+  },
+  "ai-clinic-voice-intake-vapi": {
+    summary: "Devowise dual-workflow clinic automation pairing HubSpot lead deduplication with Vapi AI outbound voice calls, retries, and Slack alerts.",
+    lead: "A production AI Clinic Voice Intake and Vapi Call Automation system engineered by Devowise across n8n, HubSpot, Vapi AI, Slack, and Google Sheets.",
+    overview: "Validates inbound clinic leads with strict E.164 phone normalization, deduplicates contacts across HubSpot by external ID, phone, and email, and immediately triggers outbound Vapi AI voice qualification calls with full CRM context.",
+    architecture: "Processes Vapi end-of-call structured outcomes in real time—scheduling timed 15-minute and 60-minute retries for no-answer or voicemail (up to 3 attempts), enforcing Do-Not-Contact flags, escalating Hot Leads to Slack, and logging every call to Google Sheets.",
+  },
+  "real-estate-kpi-bonus-engine": {
+    summary: "Devowise GoHighLevel KPI dashboard tracking 14 live acquisition metrics, 3-tier bonus automation, and stalled-deal alerts.",
+    lead: "A real-time GoHighLevel KPI and bonus calculation product engineered by Devowise for multi-role real estate acquisition teams.",
+    overview: "Built directly inside GoHighLevel, this Devowise product tracks 14 live metrics across 6 acquisition, research, and dispositions roles—eliminating manual spreadsheets and automatically calculating 3-tier performance bonuses.",
+    architecture: "Automated pipeline triggers, stalled-deal detection, role-based reporting dashboards, and weekly leadership summaries run continuously in production with zero manual CRM upkeep.",
+  },
+  "hvac-voice-ai-lead-engine": {
+    summary: "Devowise full-stack AI lead engine with dual Retell AI voice agents, long-memory SMS follow-up, and ServiceTitan sync.",
+    lead: "A production voice AI and SMS reactivation engine built by Devowise across GoHighLevel, n8n, Retell AI, ServiceTitan, and Twilio.",
+    overview: "Designed for high-volume HVAC and home service operators, this Devowise system pairs two specialized voice agents with a long-memory SMS engine to qualify inbound leads and convert form fills into booked jobs 24/7.",
+    architecture: "n8n orchestrates real-time webhook routing between Twilio voice/SMS, Retell AI conversational agents, GoHighLevel pipelines, and ServiceTitan dispatch scheduling with full reactivation loops.",
+  },
+  "healthcare-whatsapp-patient-agent": {
+    summary: "Devowise 24/7 WhatsApp AI patient agent that qualifies enquiries, books clinic appointments, and escalates clinical questions.",
+    lead: "A round-the-clock WhatsApp AI patient intake and appointment booking product built by Devowise on GoHighLevel, n8n, and OpenAI.",
+    overview: "Cutting patient lead response times from hours to minutes, this Devowise healthcare agent answers practical clinic questions, qualifies prospective patients on WhatsApp, and books appointments automatically.",
+    architecture: "Deterministic escalation guardrails hand conversations straight to clinic staff the moment a message turns clinical, while GoHighLevel and n8n keep calendar availability and follow-ups synced.",
+  },
+  "ai-receptionist-home-trades": {
+    summary: "Devowise 24/7 AI voice receptionist for plumbers, electricians, and trade teams that captures missed calls and books dispatch.",
+    lead: "An always-on AI voice receptionist built by Devowise for plumbing, electrical, and field trade businesses.",
+    overview: "Every missed call after hours or on a job site is captured, qualified by service type and urgency, and booked directly onto the dispatch calendar without a human receptionist picking up.",
+    architecture: "Low-latency voice orchestration, structured job-intake schemas, and instant SMS confirmations sync directly with GoHighLevel and field service calendars.",
+  },
+  "service-pipeline-quote-crm": {
+    summary: "Devowise structured GoHighLevel CRM pipeline with custom client/service fields and automated quoting for field services.",
+    lead: "A fast-launch GoHighLevel CRM and quoting product engineered by Devowise for residential, commercial, and council service teams.",
+    overview: "Replaces ad-hoc lead tracking with a clean end-to-end pipeline from new enquiry to completed job, capturing client type, service category, and job value automatically at every stage.",
+    architecture: "Pre-configured GoHighLevel stages, custom field schemas, and automated quote workflows built to go live in days without disrupting active field operations.",
+  },
+  "carpet-cleaning-crm-snapshot": {
+    summary: "Devowise ready-to-deploy GoHighLevel CRM snapshot with pre-built pipelines, booking calendars, and automated follow-ups.",
+    lead: "A turnkey GoHighLevel CRM snapshot built by Devowise for rapid deployment across carpet cleaning and local service operators.",
+    overview: "Eliminates weeks of manual CRM setup by packaging proven pipelines, custom fields, booking calendars, and multi-channel follow-up sequences into a single one-click deployment.",
+    architecture: "Modular GoHighLevel snapshot architecture with pre-wired SMS/email triggers, review requests, and pipeline automations ready for immediate onboarding.",
+  },
+};

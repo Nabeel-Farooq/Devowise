@@ -117,7 +117,7 @@ export default function ServiceDetail() {
                         </div>
                       ) : (
                         <div className="blu-al-content">
-                          <span className="blu-al-idx">0{cap.index}</span>
+                          <span className="blu-al-idx">{cap.index}</span>
                           <h3 className="blu-al-title">{cap.title}</h3>
                           <p className="blu-al-desc">{cap.desc}</p>
                           <div className="blu-al-badge">
@@ -133,7 +133,7 @@ export default function ServiceDetail() {
                     <Reveal delay={0.16}>
                       {isEven ? (
                         <div className="blu-al-content">
-                          <span className="blu-al-idx">0{cap.index}</span>
+                          <span className="blu-al-idx">{cap.index}</span>
                           <h3 className="blu-al-title">{cap.title}</h3>
                           <p className="blu-al-desc">{cap.desc}</p>
                           <div className="blu-al-badge">

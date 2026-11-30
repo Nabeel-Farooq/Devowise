@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 import { Link, useParams } from "react-router-dom";
-import { DIRECTORY, GROUP_PATH, slugOf, CAPABILITIES, CERTS, ABOUT, LINKS } from "../data/content";
+import { DIRECTORY, GROUP_PATH, slugOf, CAPABILITIES, CERTS, ABOUT, LINKS, PRODUCT_DETAILS } from "../data/content";
 import { Reveal, Icon } from "./ui";
 import { ByteCorpProcess } from "./ByteCorpProcess";
 import { Cta } from "./Footer";
@@ -61,9 +61,9 @@ export function GroupIndexPage({ groupPath }) {
               <span className="crumb-sep">/</span>
               <span className="crumb-current">{group.name}</span>
             </nav>
-            <span className="byte-section-eyebrow">{group.name} CATALOG</span>
-            <h1 className="dir-hero-title">All {group.name}</h1>
-            <p className="dir-hero-sub">{DIRECTORY.sub}</p>
+            <span className="byte-section-eyebrow">{groupPath === "platforms" ? "DEVOWISE PRODUCTS" : `${group.name} CATALOG`}</span>
+            <h1 className="dir-hero-title">{groupPath === "platforms" ? "Devowise Products" : `All ${group.name}`}</h1>
+            <p className="dir-hero-sub">{groupPath === "platforms" ? "Production AI agents, voice systems, and CRM automation products engineered under Devowise." : DIRECTORY.sub}</p>
           </Reveal>
         </div>
       </section>
@@ -72,21 +72,25 @@ export function GroupIndexPage({ groupPath }) {
       <section className="dir-group-content">
         <div className="container">
           <div className="dir-cards-grid">
-            {group.items.map(([label, url], i) => (
-              <Reveal key={label} delay={(i % 3) * 0.06}>
-                <Link className="dir-item-card" to={`/${groupPath}/${slugOf(url)}`}>
-                  <div className="dir-card-top">
-                    <span className="dir-item-num">0{i + 1}</span>
-                    <span className="dir-item-arrow">→</span>
-                  </div>
-                  <h3 className="dir-card-title">{label}</h3>
-                  <p className="dir-card-desc">
-                    Senior engineering and design capabilities tailored for {label} deployments.
-                  </p>
-                  <span className="dir-card-action">View Specifications ↗</span>
-                </Link>
-              </Reveal>
-            ))}
+            {group.items.map(([label, url], i) => {
+              const slug = slugOf(url);
+              const prod = PRODUCT_DETAILS[slug];
+              return (
+                <Reveal key={label} delay={(i % 3) * 0.06}>
+                  <Link className="dir-item-card" to={`/${groupPath}/${slug}`}>
+                    <div className="dir-card-top">
+                      <span className="dir-item-num">{String(i + 1).padStart(2, "0")}</span>
+                      <span className="dir-item-arrow">→</span>
+                    </div>
+                    <h3 className="dir-card-title">{label}</h3>
+                    <p className="dir-card-desc">
+                      {prod ? prod.summary : `Senior engineering and design capabilities tailored for ${label} deployments.`}
+                    </p>
+                    <span className="dir-card-action">{prod ? "View Product ↗" : "View Specifications ↗"}</span>
+                  </Link>
+                </Reveal>
+              );
+            })}
           </div>
         </div>
       </section>
@@ -108,7 +112,8 @@ export function DetailPage({ groupPath }) {
 
   if (!group || !item) return <GroupIndexPage groupPath={groupPath} />;
   const [label, url] = item;
-  const paras = excerptsFor(groupPath, label);
+  const prod = PRODUCT_DETAILS[slug];
+  const paras = prod ? [prod.lead, prod.overview, prod.architecture] : excerptsFor(groupPath, label);
   const related = group.items.filter(([l]) => l !== label).slice(0, 6);
 
   return (

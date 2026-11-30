@@ -1,7 +1,7 @@
 import { Hero } from "./components/Hero";
 import { Certifications } from "./components/Showcase";
 import { Faq } from "./components/Studio";
-import { Directory, Cta } from "./components/Footer";
+import { Cta } from "./components/Footer";
 import StudioAbout from "./components/Team";
 import ContactSection from "./components/Contact";
 import { ByteCorpServices } from "./components/ByteCorpServices";
@@ -35,7 +35,6 @@ export function Services() {
       <ServicesShowcase num="01" />
       <ByteCorpProcess />
       <Certifications num="02" />
-      <Directory num="03" />
       <Cta />
     </>
   );
