@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
 import Navbar from "./components/Navbar";
+import SeoHead from "./components/SeoHead";
 import { Footer } from "./components/Footer";
 import { Home, Services, WorkPage, TeamPage, ContactPage } from "./pages";
 import { GroupIndexPage, DetailPage } from "./components/Detail";
@@ -69,6 +70,7 @@ export default function App() {
   return (
     <BrowserRouter>
       <ScrollToTop />
+      <SeoHead />
       <Navbar />
       <main>
         <AnimatedRoutes />

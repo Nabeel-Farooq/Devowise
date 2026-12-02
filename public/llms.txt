@@ -1,0 +1,37 @@
+# Devowise
+
+> Devowise is a senior-led AI engineering, automation, SaaS development, and product design studio. We design and build AI-powered digital products and production automation systems that scale businesses.
+
+- Website: https://devowise.com
+- Book a Call: https://calendly.com/devowise
+- Email: contact@devowise.com
+- Portfolio: https://contra.com/devowise
+
+## Core Services
+- [Autonomous AI Agents & RAG Systems](https://devowise.com/services/autonomous-ai-agents): Multi-agent orchestration, hybrid RAG, guardrails, and production evals.
+- [AI Prototype Hardening](https://devowise.com/services/ai-prototype-hardening): Turn AI MVPs into production-grade software.
+- [Forward Deployed AI Engineer](https://devowise.com/services/forward-deployed-ai-engineer): Embedded senior AI engineering in your codebase and sprint cycles.
+- [Elastic Infrastructure](https://devowise.com/services/elastic-infrastructure): Cost-optimized AWS, GCP, and Cloudflare architectures.
+- [SaaS Development](https://devowise.com/services/saas-development): Multi-tenant SaaS platforms with billing, auth, and security.
+- [Product UX/UI Design & Web Development](https://devowise.com/services/branding-ui-ux-web-development): Design systems, brand identity, and high-converting web apps.
+
+## AI Automation Case Studies (/work)
+- [Real Estate AI Lead Qualification & No-Show Recovery](https://devowise.com/work/real-estate-ai-lead-qualification-no-show-recovery)
+- [AI Clinic Voice Intake & Vapi Call Engine](https://devowise.com/work/ai-clinic-voice-intake-vapi-call-engine)
+- [Real Estate KPI & Bonus Engine](https://devowise.com/work/real-estate-kpi-bonus-engine)
+- [HVAC Voice AI & Lead Engine](https://devowise.com/work/hvac-voice-ai-lead-engine)
+- [Healthcare WhatsApp Patient Agent](https://devowise.com/work/healthcare-whatsapp-patient-agent)
+- [AI Receptionist for Home Trades](https://devowise.com/work/ai-receptionist-for-home-trades)
+- [Service Pipeline & Quote CRM](https://devowise.com/work/service-pipeline-quote-crm)
+- [Carpet Cleaning CRM Snapshot](https://devowise.com/work/carpet-cleaning-crm-snapshot)
+
+## Shipped Products (/platforms)
+- [MindMesh](https://devowise.com/platforms/mindmesh)
+- [JobFit AI](https://devowise.com/platforms/jobfit-ai)
+- [BatchQ](https://devowise.com/platforms/batchq)
+- [PrismPay](https://devowise.com/platforms/prismpay)
+- [Clay](https://devowise.com/platforms/clay)
+- [VELTO](https://devowise.com/platforms/velto)
+- [Archon](https://devowise.com/platforms/archon)
+- [GoPlay](https://devowise.com/platforms/goplay)
+- [NOIRÈVE](https://devowise.com/platforms/noireve)

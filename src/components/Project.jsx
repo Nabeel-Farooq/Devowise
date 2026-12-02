@@ -5,6 +5,7 @@ import { WORK, LINKS, projectSlug, PROJECT_DETAILS } from "../data/content";
 import { PageHero, Reveal, Icon, EASE, TechChip } from "./ui";
 import { ByteCorpProcess } from "./ByteCorpProcess";
 import { Cta } from "./Footer";
+import ServiceDiagram from "./ServiceDiagram";
 
 export default function ProjectDetail() {
   const { slug } = useParams();
@@ -15,7 +16,7 @@ export default function ProjectDetail() {
   if (!p) {
     return (
       <div className="case-detail-page">
-        <PageHero num="W" eyebrow="Case Studies" title="Products shipped, systems that scale." />
+        <PageHero num="W" eyebrow="Case Studies" title="AI automation systems shipped to production." />
         <section className="case-study-section">
           <div className="container">
             <Link className="btn-byte-outline" to="/work">
@@ -49,11 +50,11 @@ export default function ProjectDetail() {
 
           {/* Large Media Showcase */}
           <Reveal delay={0.08}>
-            <div className="case-media-hero">
-              {!failed ? (
+            <div className={`case-media-hero ${!p.img ? "is-diagram" : ""}`}>
+              {p.img && !failed ? (
                 <img src={p.img} alt={p.name} onError={() => setFailed(true)} />
               ) : (
-                <div className="fallback">{p.name.charAt(0)}</div>
+                <ServiceDiagram type={p.diagramType || "pipeline"} hovered={true} />
               )}
               <div className="case-media-badges">
                 {p.tags.map((t) => (
@@ -120,7 +121,7 @@ export default function ProjectDetail() {
 
                 <h4 className="case-side-heading">Engineering Standard</h4>
                 <ul className="case-side-points">
-                  <li>✓ 100% Senior Pod Execution</li>
+                  <li>✓ Principal-Led Engineering</li>
                   <li>✓ Weekly Working Demos</li>
                   <li>✓ Full IP & Code Ownership</li>
                   <li>✓ Production Gate Testing</li>

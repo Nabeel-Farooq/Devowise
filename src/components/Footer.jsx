@@ -104,7 +104,7 @@ export function Footer() {
           <div className="byte-foot-col">
             <h4>Explore</h4>
             <ul>
-              <li><Link to="/platforms">Platforms & Stacks</Link></li>
+              <li><Link to="/platforms">Products</Link></li>
               <li><Link to="/industries">Industries Served</Link></li>
               <li><Link to="/solutions">Digital Solutions</Link></li>
               <li><Link to="/resources">Guides & Checklists</Link></li>

@@ -63,7 +63,7 @@ export function GroupIndexPage({ groupPath }) {
             </nav>
             <span className="byte-section-eyebrow">{groupPath === "platforms" ? "DEVOWISE PRODUCTS" : `${group.name} CATALOG`}</span>
             <h1 className="dir-hero-title">{groupPath === "platforms" ? "Devowise Products" : `All ${group.name}`}</h1>
-            <p className="dir-hero-sub">{groupPath === "platforms" ? "Production AI agents, voice systems, and CRM automation products engineered under Devowise." : DIRECTORY.sub}</p>
+            <p className="dir-hero-sub">{groupPath === "platforms" ? "Digital products, SaaS platforms, AI applications, and web experiences engineered by Devowise." : DIRECTORY.sub}</p>
           </Reveal>
         </div>
       </section>
@@ -71,27 +71,74 @@ export function GroupIndexPage({ groupPath }) {
       {/* Grid of Cards */}
       <section className="dir-group-content">
         <div className="container">
-          <div className="dir-cards-grid">
-            {group.items.map(([label, url], i) => {
-              const slug = slugOf(url);
-              const prod = PRODUCT_DETAILS[slug];
-              return (
-                <Reveal key={label} delay={(i % 3) * 0.06}>
-                  <Link className="dir-item-card" to={`/${groupPath}/${slug}`}>
-                    <div className="dir-card-top">
-                      <span className="dir-item-num">{String(i + 1).padStart(2, "0")}</span>
-                      <span className="dir-item-arrow">→</span>
-                    </div>
-                    <h3 className="dir-card-title">{label}</h3>
-                    <p className="dir-card-desc">
-                      {prod ? prod.summary : `Senior engineering and design capabilities tailored for ${label} deployments.`}
-                    </p>
-                    <span className="dir-card-action">{prod ? "View Product ↗" : "View Specifications ↗"}</span>
-                  </Link>
-                </Reveal>
-              );
-            })}
-          </div>
+          {groupPath === "platforms" ? (
+            <div className="byte-work-grid">
+              {group.items.map(([label, url], i) => {
+                const slug = slugOf(url);
+                const prod = PRODUCT_DETAILS[slug];
+                return (
+                  <Reveal key={label} delay={(i % 3) * 0.06}>
+                    <Link className="byte-work-card" to={`/platforms/${slug}`}>
+                      <div className="byte-card-media">
+                        {prod?.img && (
+                          <img
+                            src={prod.img}
+                            alt={label}
+                            loading="lazy"
+                            onError={(e) => {
+                              e.currentTarget.style.display = "none";
+                            }}
+                          />
+                        )}
+                        {prod?.tags && (
+                          <div className="byte-media-badges">
+                            {prod.tags.map((t) => (
+                              <span key={t} className="byte-tag-pill">
+                                {t}
+                              </span>
+                            ))}
+                          </div>
+                        )}
+                      </div>
+                      <div className="byte-card-body">
+                        <div className="byte-card-title-row">
+                          <h3 className="byte-card-title">{label}</h3>
+                          <span className="byte-card-arrow">↗</span>
+                        </div>
+                        <p className="byte-card-desc">{prod?.summary}</p>
+                        <div className="byte-card-meta">
+                          <span className="byte-verified-badge">
+                            <span className="dot" /> Shipped to Production
+                          </span>
+                        </div>
+                      </div>
+                    </Link>
+                  </Reveal>
+                );
+              })}
+            </div>
+          ) : (
+            <div className="dir-cards-grid">
+              {group.items.map(([label, url], i) => {
+                const slug = slugOf(url);
+                return (
+                  <Reveal key={label} delay={(i % 3) * 0.06}>
+                    <Link className="dir-item-card" to={`/${groupPath}/${slug}`}>
+                      <div className="dir-card-top">
+                        <span className="dir-item-num">{String(i + 1).padStart(2, "0")}</span>
+                        <span className="dir-item-arrow">→</span>
+                      </div>
+                      <h3 className="dir-card-title">{label}</h3>
+                      <p className="dir-card-desc">
+                        Senior engineering and design capabilities tailored for {label} deployments.
+                      </p>
+                      <span className="dir-card-action">View Specifications ↗</span>
+                    </Link>
+                  </Reveal>
+                );
+              })}
+            </div>
+          )}
         </div>
       </section>
 
@@ -123,7 +170,7 @@ export function DetailPage({ groupPath }) {
         <div className="container">
           <Reveal>
             <nav className="detail-crumbs">
-              <Link to={`/${groupPath}`}>{group.name}</Link>
+              <Link to={`/${groupPath}`}>{groupPath === "platforms" ? "Products" : group.name}</Link>
               <span className="crumb-sep">/</span>
               <span className="crumb-current">{label}</span>
             </nav>
@@ -131,11 +178,23 @@ export function DetailPage({ groupPath }) {
             <div className="detail-hero-header">
               <span className="detail-badge">
                 <span className="detail-badge-dot" />
-                {group.name} Capability Spec
+                {groupPath === "platforms" ? "Devowise Product" : `${group.name} Capability Spec`}
               </span>
               <h1 className="detail-title">{label}</h1>
               {paras[0] && <p className="detail-lead">{paras[0]}</p>}
             </div>
+            {prod?.img && (
+              <div className="case-media-hero" style={{ marginTop: "36px" }}>
+                <img src={prod.img} alt={label} />
+                {prod.tags && (
+                  <div className="case-media-badges">
+                    {prod.tags.map((t) => (
+                      <span className="byte-tag-pill" key={t}>{t}</span>
+                    ))}
+                  </div>
+                )}
+              </div>
+            )}
           </Reveal>
         </div>
       </section>
@@ -221,7 +280,7 @@ export function DetailPage({ groupPath }) {
           <aside className="detail-sidebar-col">
             <div className="detail-sticky-sidebar">
               <div className="detail-side-box">
-                <h4 className="detail-side-heading">Related {group.name}</h4>
+                <h4 className="detail-side-heading">Related {groupPath === "platforms" ? "Products" : group.name}</h4>
                 <div className="detail-related-nav">
                   {related.map(([l, u]) => (
                     <Link
@@ -238,7 +297,7 @@ export function DetailPage({ groupPath }) {
                 <div className="detail-side-divider" />
 
                 <Link to={`/${groupPath}`} className="detail-view-all">
-                  <span>View All {group.name}</span>
+                  <span>View All {groupPath === "platforms" ? "Products" : group.name}</span>
                   <span>↗</span>
                 </Link>
               </div>

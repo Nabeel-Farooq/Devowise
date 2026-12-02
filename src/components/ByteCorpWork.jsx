@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { WORK, projectSlug } from "../data/content";
 import { Reveal } from "./ui";
+import ServiceDiagram from "./ServiceDiagram";
 
 export function ByteCorpWork({ limit = 6, isPage = false }) {
   const projects = limit ? WORK.projects.slice(0, limit) : WORK.projects;
@@ -12,10 +13,10 @@ export function ByteCorpWork({ limit = 6, isPage = false }) {
         <div className="byte-work-header">
           <span className="byte-section-eyebrow">CASE STUDIES & IMPACT</span>
           <h2 className="byte-section-title">
-            Products we’ve built and the results they delivered.
+            {WORK.title}
           </h2>
           <p className="byte-section-sub">
-            A curated selection of production systems, SaaS platforms, and AI applications shipped for our clients.
+            Production AI agents, voice systems, n8n workflows, and CRM pipelines shipped for real businesses.
           </p>
           {!isPage && (
             <div className="byte-work-actions">
@@ -37,16 +38,20 @@ export function ByteCorpWork({ limit = 6, isPage = false }) {
                 to={`/work/${projectSlug(proj.name)}`}
                 className="byte-work-card"
               >
-                {/* Media Image with dark overlay */}
-                <div className="byte-card-media">
-                  <img
-                    src={proj.img}
-                    alt={proj.name}
-                    loading="lazy"
-                    onError={(e) => {
-                      e.currentTarget.style.display = "none";
-                    }}
-                  />
+                {/* Media Image or Live Architecture Visual */}
+                <div className={`byte-card-media ${!proj.img ? "is-diagram" : ""}`}>
+                  {proj.img ? (
+                    <img
+                      src={proj.img}
+                      alt={proj.name}
+                      loading="lazy"
+                      onError={(e) => {
+                        e.currentTarget.style.display = "none";
+                      }}
+                    />
+                  ) : (
+                    <ServiceDiagram type={proj.diagramType || "pipeline"} hovered={true} />
+                  )}
                   <div className="byte-media-badges">
                     {proj.tags.map((t) => (
                       <span key={t} className="byte-tag-pill">

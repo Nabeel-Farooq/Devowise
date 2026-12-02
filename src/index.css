@@ -4444,3 +4444,30 @@ img { display: block; max-width: 100%; }
     grid-template-columns: 1fr;
   }
 }
+
+
+/* Case Study Diagram Cards & Hero */
+.byte-card-media.is-diagram {
+  background: radial-gradient(circle at 50% 40%, rgba(193, 155, 255, 0.08) 0%, #060709 75%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.byte-card-media.is-diagram .diag-container {
+  min-height: 190px;
+}
+
+.case-media-hero.is-diagram {
+  background: radial-gradient(circle at 50% 40%, rgba(193, 155, 255, 0.08) 0%, #060709 75%);
+  min-height: 320px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 28px;
+}
+
+.case-media-hero.is-diagram .diag-svg {
+  max-height: 290px;
+}
